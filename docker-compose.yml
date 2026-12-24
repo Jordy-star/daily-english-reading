@@ -1,0 +1,11 @@
+services:
+  english-reading:
+    build: .
+    container_name: english-reading
+    restart: unless-stopped
+    ports:
+      - "38621:8000"
+    volumes:
+      - ./data:/app/data
+    env_file:
+      - .env

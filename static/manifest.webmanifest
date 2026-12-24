@@ -1,0 +1,15 @@
+{
+  "name": "每日英语时文阅读",
+  "short_name": "英语时文",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#6348ff",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>每日英语时文阅读</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#6348ff">
+<meta name="apple-mobile-web-app-title" content="英语时文">
+<style>
+:root{--bg:#f4efe6;--card:#fffefa;--ink:#23201b;--muted:#97897a;--accent:#c0532b;--accent2:#27594a;--line:#e9e0d0;--hl:#f2d492;--sent:#f7efdd;--shadow:0 1px 2px rgba(60,45,25,.05),0 12px 32px -16px rgba(60,45,25,.18)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 500px at 50% -120px,#fbf6ea,var(--bg));color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:26px 16px 120px}
+header{text-align:center;padding:18px 0 8px}
+header .kicker{color:var(--accent);letter-spacing:.42em;font-size:12px;font-weight:700;text-indent:.42em}
+header h1{margin:10px 0 4px;font-size:30px;font-weight:800;letter-spacing:.06em}
+header .meta{color:var(--muted);font-size:13px}
+#lessonSel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:999px;padding:7px 30px 7px 14px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2397897a' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;font-size:13px;color:var(--ink);box-shadow:var(--shadow)}
+.steps{display:flex;gap:8px;margin:20px 0 4px;flex-wrap:wrap}
+.step{flex:1;min-width:118px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;text-align:center;box-shadow:var(--shadow);transition:border-color .2s,transform .2s}
+.step:active{transform:scale(.98)}
+.step b{display:block;font-size:14px}.step span{font-size:12px;color:var(--muted)}
+.step.active{border-color:var(--accent);background:linear-gradient(180deg,#fff8ec,var(--sent))}
+.step .timer{color:var(--accent);font-weight:700;font-size:13px;min-height:18px;font-variant-numeric:tabular-nums}
+section{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;margin:16px 0;box-shadow:var(--shadow)}
+section h2{margin:0 0 4px;font-size:19px;letter-spacing:.02em}section h2 .en{color:var(--accent2);font-family:Georgia,"Times New Roman",serif;font-style:italic}
+section .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.title-en{font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:700;text-align:center;margin-top:8px;line-height:1.3}
+.title-zh{text-align:center;color:var(--muted);margin:4px 0 16px;letter-spacing:.2em;font-size:14px}
+.hero{margin:0 0 16px}.hero img{width:100%;border-radius:16px;display:block;aspect-ratio:16/9;object-fit:cover}
+.hero figcaption{color:var(--muted);font-size:11px;text-align:right;margin-top:5px}
+.para{margin:0 0 8px}
+.sent{display:flex;gap:10px;padding:8px 12px;border-radius:14px;cursor:pointer;border-left:3px solid transparent;transition:background .25s}
+.sent.current{background:var(--sent);border-left-color:var(--accent)}
+.sent .play1{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;background:#f1e8d8;color:var(--accent2);cursor:pointer;margin-top:3px;display:flex;align-items:center;justify-content:center;padding:0}
+.sent .play1 svg{width:11px;height:11px;fill:currentColor}
+.sent .txt{flex:1}
+.sent .en{font-family:Georgia,"Times New Roman",serif;font-size:18.5px;line-height:1.68}
+.sent .zh{display:none;color:#6f6152;font-size:14px;margin-top:2px}
+.sent.open .zh{display:block}
+.w{border-radius:4px;padding:0 1px;transition:background .15s}
+.w.now{background:var(--hl);font-weight:700}
+.w.mark{border-bottom:2px dotted var(--accent);cursor:pointer}
+.hint{color:var(--muted);font-size:12px;text-align:center;margin-top:10px}
+.source{color:var(--muted);font-size:12px;margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.vcard{border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;background:#fff;transition:border-color .2s,transform .15s}
+.vcard:active{transform:scale(.98);border-color:var(--accent2)}
+.vcard .word{font-family:Georgia,serif;font-size:18px;font-weight:700;color:var(--accent2)}
+.vcard .ipa{color:var(--muted);font-size:13px;margin-left:6px}
+.vcard .pos{font-size:14px}.vcard .col{font-size:13px;color:#6f6152}
+.note{background:linear-gradient(180deg,#fbf4e4,var(--sent));border-radius:16px;padding:14px 16px;margin-top:14px;font-size:14px}
+.note b{color:var(--accent)}
+.pattern{border-left:3px solid var(--accent2);padding:6px 14px;margin:14px 0}
+.pattern .t{font-weight:700}.pattern .e{font-family:Georgia,serif;font-size:16px}
+.pattern button,.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer;font-size:13px;color:var(--accent2)}
+.q{margin:18px 0}.q .qt{font-family:Georgia,serif;font-size:16.5px;font-weight:700}
+.q label{display:block;padding:9px 14px;border:1px solid var(--line);border-radius:14px;margin:7px 0;cursor:pointer;background:#fff;font-family:Georgia,serif;transition:border-color .15s}
+.q label.right{border-color:var(--accent2);background:#e9f2ec}
+.q label.wrong{border-color:var(--accent);background:#faeae2}
+.q .exp{display:none;font-size:13px;color:#6f6152;background:var(--sent);border-radius:12px;padding:9px 13px;margin-top:7px}
+.q.done .exp{display:block}
+textarea{width:100%;min-height:74px;border:1px solid var(--line);border-radius:14px;padding:11px;font-family:Georgia,serif;font-size:15px;background:#fff;resize:vertical}
+.bigbtn{display:block;width:100%;border:0;border-radius:999px;padding:14px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;letter-spacing:.08em}
+.bigbtn:active{opacity:.88}
+.score{text-align:center;font-size:17px;font-weight:700;color:var(--accent2);margin-top:12px}
+.mindmap{margin:16px 0 6px}
+.mm-center{max-width:340px;margin:0 auto;text-align:center;background:var(--accent2);color:#fff;border-radius:999px;padding:11px 18px;font-family:Georgia,serif;font-weight:700;font-size:16px;box-shadow:var(--shadow);position:relative;z-index:1}
+.mm-stem{width:2px;height:22px;background:var(--line);margin:0 auto}
+.mind{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.mcard{background:linear-gradient(180deg,#fff,#fbf6ea);border:1px solid var(--line);border-radius:18px;padding:14px 16px;position:relative}
+.mcard::before{content:"";position:absolute;top:-7px;left:50%;width:9px;height:9px;border-radius:50%;background:var(--accent);transform:translateX(-50%)}
+.mcard .role{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;color:#fff;background:var(--accent);border-radius:999px;padding:2px 10px;margin-bottom:7px}
+.mcard b{color:var(--accent2);display:block;font-family:Georgia,serif;font-size:16px;margin-bottom:5px}
+.mcard ul{margin:0;padding-left:17px;font-family:Georgia,serif;font-size:14.5px;color:#4a4238}
+.mm-flow{text-align:center;color:var(--muted);font-size:12.5px;margin:12px 0 2px;letter-spacing:.06em}
+.starters{font-family:Georgia,serif;font-size:15px;background:#fff;border:1px dashed var(--line);border-radius:16px;padding:12px 18px;margin-top:14px}
+.timers{display:flex;gap:10px;margin:16px 0}
+.timers button{flex:1;padding:13px;border-radius:16px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;box-shadow:var(--shadow)}
+.timers button b{color:var(--accent);font-size:19px;font-variant-numeric:tabular-nums}
+.ref{display:none;background:#e9f2ec;border-radius:16px;padding:14px 16px;font-family:Georgia,serif;font-size:15px;margin-top:14px}
+.ref.show{display:block}
+.check{display:block;padding:8px 4px;font-size:15px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border:1px solid var(--line);padding:7px 11px;text-align:left}
+#player{position:fixed;left:0;right:0;bottom:0;background:rgba(255,254,250,.92);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#player .inner{max-width:780px;margin:0 auto;display:flex;align-items:center;gap:4px}
+#player button{border:0;background:transparent;border-radius:50%;width:46px;height:46px;cursor:pointer;color:#4a4238;display:flex;align-items:center;justify-content:center;padding:0;transition:background .15s,color .15s}
+#player button:active{background:#f1e8d8}
+#player button svg{width:21px;height:21px;fill:currentColor}
+#playBtn{background:var(--accent)!important;color:#fff!important;width:54px;height:54px;box-shadow:0 8px 20px -8px rgba(192,83,43,.65)}
+#playBtn svg{width:23px;height:23px}
+#playBtn .ic-pause{display:none}
+#playBtn.playing .ic-play{display:none}
+#playBtn.playing .ic-pause{display:block}
+#player button.on{color:var(--accent);background:#f7e9dc}
+#speedBtn{font-size:13.5px;font-weight:700;width:48px}
+#nowLabel{flex:1;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#2b2620;color:#fff;padding:9px 18px;border-radius:999px;font-size:14px;display:none;z-index:9;max-width:90vw;text-align:center;box-shadow:var(--shadow)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:14px;line-height:2}
+@media (max-width:560px){.mind{grid-template-columns:1fr 1fr}section{padding:20px 16px}.title-en{font-size:24px}}
+@media print{#player,.steps,.bigbtn,.timers,.hint,#toast,#lessonSel{display:none!important}body{background:#fff}section{border:0;box-shadow:none}.sent .zh{display:block!important}.sent .play1{display:none}.wrap{padding-bottom:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">DAILY ENGLISH READING</div>
+<h1>每日英语时文阅读</h1>
+<div class="meta" id="meta">加载中…</div>
+<div style="margin-top:8px"><select id="lessonSel" style="border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card);font-size:13px;color:var(--ink)"></select></div>
+</header>
+<div class="steps" id="steps"></div>
+<div id="content"></div>
+<footer>每天20分钟 · 默读 → 词汇 → 跟读 → 理解 → 复述<br><button class="btn" onclick="window.print()">🖨 打印本期</button></footer>
+</div>
+<div id="player"><div class="inner">
+<button id="prevBtn" title="上一句" aria-label="上一句"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+<button id="playBtn" title="播放/暂停" aria-label="播放/暂停"><svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="ic-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+<button id="nextBtn" title="下一句" aria-label="下一句"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+<div id="nowLabel">点播放开始跟读</div>
+<button id="loopBtn" title="单句循环" aria-label="单句循环"><svg viewBox="0 0 24 24"><path d="M17 2.5 21 6.5l-4 4V7.8H8.5a3.5 3.5 0 0 0 0 7H12v2H8.5a5.5 5.5 0 0 1 0-11H17zM7 21.5 3 17.5l4-4v2.7h8.5a3.5 3.5 0 0 0 0-7H12v-2h3.5a5.5 5.5 0 0 1 0 11H7z"/></svg></button>
+<button id="speedBtn" title="语速">1×</button>
+</div></div>
+<div id="toast"></div>
+<audio id="audio" preload="auto"></audio>
+<script>
+const $=s=>document.querySelector(s);
+let L=null,SENTS=[],cur=-1,playingAll=false,loop=false,speeds=[0.75,1,1.15],speedIdx=1,gapTimer=null;
+const audio=$('#audio');
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',2600)}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const STEPS=[['自主默读',3,'sec-read'],['词汇学习',4,'sec-vocab'],['朗读跟读',5,'sec-read'],['阅读理解',5,'sec-quiz'],['口语复述',3,'sec-speak']];
+let stepTimer=null;
+function renderSteps(){
+ $('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step" data-i="${i}"><b>${i+1}. ${s[0]}</b><span>${s[1]}分钟</span><div class="timer"></div></div>`).join('');
+ document.querySelectorAll('.step').forEach(el=>el.onclick=()=>{
+  document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));el.classList.add('active');
+  const s=STEPS[+el.dataset.i];document.getElementById(s[2]).scrollIntoView({behavior:'smooth'});
+  clearInterval(stepTimer);let left=s[1]*60;const t=el.querySelector('.timer');
+  const tick=()=>{t.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;if(left--<=0){clearInterval(stepTimer);t.textContent='时间到 ✓';navigator.vibrate&&navigator.vibrate(200)}};
+  tick();stepTimer=setInterval(tick,1000);
+ });
+}
+function markTokens(en){
+ const toks=en.split(' ');const gloss=new Array(toks.length).fill(null);
+ const clean=w=>w.toLowerCase().replace(/[^a-z'-]/g,'');
+ (L.marks||[]).forEach(m=>{
+  const mw=m.text.toLowerCase().split(' ');
+  for(let i=0;i+mw.length<=toks.length;i++){
+   if(mw.every((w,j)=>clean(toks[i+j])===w)){for(let j=0;j<mw.length;j++)gloss[i+j]=m.gloss}
+  }
+ });
+ return toks.map((t,i)=>({t,gloss:gloss[i]}));
+}
+function render(){
+ const stars='★'.repeat(L.difficulty)+'☆'.repeat(5-L.difficulty);
+ $('#meta').textContent=`第${String(L.issue).padStart(3,'0')}期 · ${L.date_label}｜${L.level_label}｜${L.theme}｜难度 ${stars}｜建议用时 ${L.minutes}`;
+ SENTS=[];L.paragraphs.forEach(p=>p.forEach(s=>SENTS.push(s)));
+ let si=-1;
+ const paras=L.paragraphs.map(p=>'<div class="para">'+p.map(s=>{
+  si++;const toks=markTokens(s.en);
+  const words=toks.map((tk,j)=>`<span class="w${tk.gloss?' mark':''}" data-w="${j}"${tk.gloss?` data-gloss="${esc(tk.gloss)}"`:''}>${esc(tk.t)}</span>`).join(' ');
+  return `<div class="sent" data-i="${si}"><button class="play1" data-play="${si}" aria-label="听这一句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><div class="txt"><div class="en">${words}</div><div class="zh">${esc(s.zh)}</div></div></div>`;
+ }).join('')+'</div>').join('');
+ const vocab=L.vocab.map(v=>`<div class="vcard" data-audio="${v.audio||''}"><span class="word">${esc(v.word)}</span><span class="ipa">${esc(v.ipa)}</span><div class="pos">${esc(v.pos)}</div><div class="col">${esc(v.collocation)}</div></div>`).join('');
+ const patterns=L.patterns.map(p=>`<div class="pattern"><div class="t">${esc(p.title)}</div><div class="e">${esc(p.en)}</div><div style="color:var(--muted);font-size:13px">${esc(p.zh)}</div><div class="e" style="margin-top:4px">仿写：${esc(p.example)} <button data-audio="${p.audio||''}">▶ 听仿写</button></div></div>`).join('');
+ const quiz=L.quiz.map((q,qi)=>`<div class="q" data-q="${qi}"><div class="qt">${qi+1}. ${esc(q.q)}</div>${q.options.map((o,oi)=>`<label><input type="radio" name="q${qi}" value="${oi}"> ${'ABCD'[oi]}. ${esc(o)}</label>`).join('')}<div class="exp"></div></div>`).join('');
+ const ROLES=['开头 · 引入','展开 · 细节','核心 · 要点','结尾 · 展望'];
+ const mind=L.speaking.mindmap.map((m,i)=>{
+  const raw=m.points&&m.points.length?m.points:(m.items||'');const pts=Array.isArray(raw)?raw:String(raw).split(/[·,，]/).map(x=>x.trim()).filter(Boolean);
+  return `<div class="mcard"><span class="role">${esc(m.role||ROLES[i]||'')}</span><b>${esc(m.title)}</b><ul>${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ }).join('');
+ const saved=JSON.parse(localStorage.getItem('self-'+L.id)||'[]');
+ const checks=L.self_assessment.map((c,i)=>`<label class="check"><input type="checkbox" data-check="${i}" ${saved[i]?'checked':''}> ${esc(c)}</label>`).join('');
+ const krows=L.knowledge.table.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+ $('#content').innerHTML=`
+ <section id="sec-read"><h2>Part 1 · <span class="en">Reading</span> 阅读短文</h2>
+ <div class="sub">先默读一遍理解大意，再点底部 ▶ 跟读。点句子展开/隐藏中文，点带下划线的生词看释义。</div>
+ <div class="title-en">${esc(L.title_en)}</div><div class="title-zh">${esc(L.title_zh)}</div>
+ ${L.image?`<figure class="hero"><img src="/data/${L.image}" alt="${esc(L.title_en)}"><figcaption>${esc(L.image_credit||'')}</figcaption></figure>`:''}
+ ${paras}
+ <div class="hint">全文约 ${L.word_count} 词｜${esc(L.genre)}</div>
+ <div class="source">${esc(L.source_note)}</div></section>
+ <section id="sec-vocab"><h2>Part 2 · <span class="en">Vocabulary</span> 重点词汇</h2>
+ <div class="sub">点单词卡片听发音。</div><div class="vocab-grid">${vocab}</div>
+ <div class="note">${esc(L.extra_vocab)}</div>
+ <div class="note"><b>${esc(L.confusion.title)}</b>${L.confusion.items.map(i=>`<div style="margin-top:6px"><b>${esc(i.word)}</b>：${esc(i.desc)}</div>`).join('')}</div>
+ <h3 style="margin:18px 0 4px">重点句型</h3>${patterns}</section>
+ <section id="sec-quiz"><h2>Part 3 · <span class="en">Reading Comprehension</span> 阅读理解</h2>
+ <div class="sub">独立完成，提交后看答案和解题思路。</div>${quiz}
+ <div class="q"><div class="qt">5. ${esc(L.open_question.q)}</div>
+ <textarea id="openAns" placeholder="Write your answer here..."></textarea>
+ <div class="exp" id="openExp"></div></div>
+ <button class="bigbtn" id="submitQuiz">提交答案</button><div class="score" id="score"></div></section>
+ <section id="sec-speak"><h2>Part 4 · <span class="en">Speaking</span> 口语复述</h2>
+ <div class="sub"><b>${esc(L.speaking.prompt)}</b><br>${esc(L.speaking.prompt_zh)}</div>
+ <div class="mindmap"><div class="mm-center">${esc(L.title_en)}</div><div class="mm-stem"></div><div class="mind">${mind}</div>
+ <div class="mm-flow">讲故事的顺序：开头引入 → 展开细节 → 讲清核心 → 结尾展望（写作文也是这个逻辑）</div></div>
+ <div class="starters">${L.speaking.starters.map(s=>esc(s)).join('<br>')}</div>
+ <div class="timers"><button id="prepBtn">准备 <b>0:30</b></button><button id="speakBtn">开口讲 <b>1:00</b></button></div>
+ <label class="check"><input type="checkbox"> 我说满了时间</label>
+ <label class="check"><input type="checkbox"> 我用了自己的话，没有背原文</label>
+ <label class="check"><input type="checkbox"> 我讲清了三个要点</label>
+ <button class="bigbtn" id="showRef" style="background:var(--accent2)">讲完了，看参考范文</button>
+ <div class="ref" id="refBox">${esc(L.speaking.reference)}</div>
+ <div class="note"><b>拓展思考（选做）</b><div style="font-family:Georgia,serif;margin-top:4px">${esc(L.speaking.extension_q)}</div><div style="margin-top:4px">${esc(L.speaking.extension_zh)}</div>
+ <button class="btn" id="showExt" style="margin-top:8px">看参考</button><div class="ref" id="extBox">${esc(L.speaking.extension_reference)}</div></div></section>
+ <section id="sec-self"><h2>Part 5 · <span class="en">Self-assessment</span> 自我评价</h2>${checks}
+ <div class="score" id="selfScore"></div></section>
+ <section><h2>${esc(L.knowledge.title)}</h2><div class="sub">${esc(L.knowledge.intro)}</div>
+ <table><tr><th>人称代词</th><th>反身代词</th><th>中文释义</th></tr>${krows}</table>
+ <div class="note"><b>${esc(L.knowledge.usage)}</b>${L.knowledge.examples.map(e=>`<div style="margin-top:4px">${esc(e)}</div>`).join('')}</div></section>`;
+ bind();
+}
+function setCurrent(i,scroll){
+ document.querySelectorAll('.sent').forEach(el=>el.classList.toggle('current',+el.dataset.i===i));
+ if(scroll){const el=document.querySelector(`.sent[data-i="${i}"]`);el&&el.scrollIntoView({behavior:'smooth',block:'center'})}
+ $('#nowLabel').textContent=i>=0?`第 ${i+1} / ${SENTS.length} 句`:'点播放开始跟读';
+}
+function playSentence(i,all){
+ cur=i;playingAll=!!all;clearTimeout(gapTimer);
+ const s=SENTS[i];if(!s)return;
+ audio.src='/data/'+s.audio;audio.playbackRate=speeds[speedIdx];
+ audio.play();setCurrent(i,true);$('#playBtn').classList.add('playing');
+}
+audio.ontimeupdate=()=>{
+ if(cur<0)return;const s=SENTS[cur];if(!s.words)return;
+ const t=audio.currentTime;
+ const wi=s.words.findIndex(w=>t>=w.offset&&t<w.offset+w.duration+0.05);
+ const el=document.querySelector(`.sent[data-i="${cur}"]`);if(!el)return;
+ const toks=el.querySelectorAll('.w');
+ toks.forEach(x=>x.classList.remove('now'));
+ if(wi>=0&&toks[wi])toks[wi].classList.add('now');
+};
+audio.onended=()=>{
+ document.querySelectorAll('.w.now').forEach(x=>x.classList.remove('now'));
+ if(loop&&cur>=0){gapTimer=setTimeout(()=>playSentence(cur,playingAll),600);return}
+ if(playingAll&&cur<SENTS.length-1){gapTimer=setTimeout(()=>playSentence(cur+1,true),800);return}
+ playingAll=false;$('#playBtn').classList.remove('playing');
+};
+function countdown(btn,secs,label){
+ clearInterval(btn._t);let left=secs;const b=btn.querySelector('b');
+ const tick=()=>{b.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;if(left--<=0){clearInterval(btn._t);b.textContent='时间到 ✓';navigator.vibrate&&navigator.vibrate(200);toast(label)}};
+ tick();btn._t=setInterval(tick,1000);
+}
+function bind(){
+ document.querySelectorAll('.sent').forEach(el=>{
+  el.onclick=e=>{
+   if(e.target.dataset.play!==undefined&&e.target.classList.contains('play1'))return;
+   if(e.target.classList.contains('mark')){toast(e.target.dataset.gloss);return}
+   el.classList.toggle('open');
+  };
+ });
+ document.querySelectorAll('[data-play]').forEach(b=>b.onclick=e=>{e.stopPropagation();playSentence(+b.dataset.play,false)});
+ document.querySelectorAll('[data-audio]').forEach(el=>el.onclick=()=>{
+  if(!el.dataset.audio)return;playingAll=false;cur=-1;setCurrent(-1);
+  audio.src='/data/'+el.dataset.audio;audio.playbackRate=1;audio.play();
+ });
+ $('#submitQuiz').onclick=()=>{
+  let score=0;
+  L.quiz.forEach((q,qi)=>{
+   const box=document.querySelector(`.q[data-q="${qi}"]`);box.classList.add('done');
+   const picked=document.querySelector(`input[name=q${qi}]:checked`);
+   box.querySelectorAll('label').forEach((lab,oi)=>{
+    lab.classList.toggle('right',oi===q.answer);
+    lab.classList.toggle('wrong',picked&&+picked.value===oi&&oi!==q.answer);
+   });
+   if(picked&&+picked.value===q.answer)score++;
+   box.querySelector('.exp').innerHTML=`<b>答案 ${'ABCD'[q.answer]}</b>（${esc(q.skill)}）${esc(q.explain)}`;
+  });
+  const open=document.querySelector('#openAns').value.trim();
+  const oe=$('#openExp');oe.style.display='block';
+  oe.innerHTML=`<b>参考答案</b>（${esc(L.open_question.skill)}）${esc(L.open_question.reference)}`;
+  $('#score').textContent=`选择题答对 ${score} / ${L.quiz.length}${open?'，简答已完成 ✓':'，简答还没写哦'}`;
+  localStorage.setItem('quiz-'+L.id,JSON.stringify({score,at:Date.now()}));
+ };
+ $('#prepBtn').onclick=e=>countdown(e.currentTarget,30,'准备结束，开始讲吧！');
+ $('#speakBtn').onclick=e=>countdown(e.currentTarget,60,'时间到，讲得很棒！');
+ $('#showRef').onclick=()=>$('#refBox').classList.toggle('show');
+ $('#showExt').onclick=()=>$('#extBox').classList.toggle('show');
+ const updSelf=()=>{
+  const boxes=[...document.querySelectorAll('[data-check]')];
+  localStorage.setItem('self-'+L.id,JSON.stringify(boxes.map(b=>b.checked)));
+  const n=boxes.filter(b=>b.checked).length;
+  $('#selfScore').textContent=n?`今日学习目标 ${n} / ${boxes.length}${n===boxes.length?' · Excellent! Keep up the good work!':''}`:'';
+ };
+ document.querySelectorAll('[data-check]').forEach(b=>b.onchange=updSelf);updSelf();
+}
+$('#playBtn').onclick=()=>{
+ if(!audio.paused){audio.pause();$('#playBtn').classList.remove('playing');clearTimeout(gapTimer);return}
+ if(cur>=0&&audio.src&&audio.currentTime>0&&!audio.ended){audio.play();$('#playBtn').classList.add('playing');return}
+ playSentence(cur>=0?cur:0,true);
+};
+$('#prevBtn').onclick=()=>playSentence(Math.max(0,(cur<0?0:cur)-1),playingAll);
+$('#nextBtn').onclick=()=>playSentence(Math.min(SENTS.length-1,(cur<0?-1:cur)+1),playingAll);
+$('#loopBtn').onclick=e=>{loop=!loop;e.currentTarget.classList.toggle('on',loop);toast(loop?'单句循环开':'单句循环关')};
+$('#speedBtn').onclick=e=>{speedIdx=(speedIdx+1)%speeds.length;audio.playbackRate=speeds[speedIdx];e.currentTarget.textContent=speeds[speedIdx]+'×'};
+function loadLesson(id){
+ cur=-1;playingAll=false;audio.pause();$('#playBtn').classList.remove('playing');
+ fetch('/api/lesson/'+id).then(r=>r.json()).then(lesson=>{L=lesson;renderSteps();render();window.scrollTo(0,0)});
+}
+fetch('/api/lessons').then(r=>r.json()).then(list=>{
+ if(!list.length){$('#meta').textContent='暂无内容';return}
+ const today=new Date();const todayId=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+ const sel=$('#lessonSel');
+ sel.innerHTML=list.map(l=>`<option value="${l.id}">第${String(l.issue).padStart(3,'0')}期 · ${l.id} · ${l.title_en}</option>`).join('');
+ const def=list.find(l=>l.id<=todayId)||list[list.length-1];
+ sel.value=def.id;
+ sel.onchange=()=>loadLesson(sel.value);
+ loadLesson(def.id);
+});
+</script>
+</body>
+</html>
